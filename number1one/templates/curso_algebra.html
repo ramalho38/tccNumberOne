@@ -1,0 +1,568 @@
+<script>
+    const tipo = 'alg'
+
+</script>
+{% extends "curso_base.html" %}
+
+{% block curso_content %}
+    <!-- Aula 1 (conteúdo normal) -->
+    <main id="aula-8" class="course-content {% if aula_atual != 8 %}inativo{% endif %}">
+        <div class="content-header">
+                <h1 class="content-title">Linguagem Algébrica</h1>
+                <p class="content-description">
+                    Aprenda os conceitos fundamentais acerca da linguagem usada na Álgebra.
+                </p>
+                <div class="lesson-meta">
+                    <div class="meta-badge">
+                        <span>📕</span>
+                        <span>Material didático</span>
+                    </div>
+
+                    <div class="meta-badge">
+                        <span>🎯</span>
+                        <span>Iniciante</span>
+                    </div>
+                </div>
+            </div>    
+            <div class="content-body">
+                <div class="lesson-content">
+                    <div class="content-section">
+                        <h2 class="section-title">1. 📌 Conceitos-chave </h2>
+                        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>Variável</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>Símbolo que pode assumir diferentes valores. É usada para representar algo que pode mudar ou que não conhecemos ainda.</li>
+                                <li>Exemplo: em um cálculo de preço por quantidade, x pode ser “número de itens”.</li>
+                            </ul>
+
+                            <li><strong>Incógnita</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>É a variável cujo valor queremos descobrir em um problema.
+Toda incógnita é uma variável, mas nem toda variável é incógnita.</li>
+                                    <li>Exemplo: Em 2x + 4 = 10, a incógnita é x.</li>
+                            </ul>
+
+                            <li><strong>Coeficiente</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>Número que multiplica a variável. Ele mostra quanto daquela variável existe.</li>
+                                <li>Exemplo: em 5x, temos cinco vezes o valor representado por x.</li>
+                            </ul>
+
+                            <li><strong>Termo independente</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>Número fixo na expressão, não depende da variável.</li>
+                                <li>Exemplo: em 3x − 7, o −7 é o termo independente.</li>
+                            </ul>
+                        </ul>
+
+                    <h2 class="section-title">2. Propriedades </h2>
+
+
+                    <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>Comutativa da adição/multiplicação</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>A ordem não altera o resultado, útil ao reorganizar expressões.</li>
+                                <li>Exemplo: a + b = b + a e a × b = b × a</li>
+                            </ul>
+
+                            <li><strong>Associativa da adição/multiplicação</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>Mudar a posição dos parênteses não muda o valor.</li>
+                                    <li>Exemplo: (a + b) + c = a + (b + c)</li>
+                            </ul>
+
+                            <li><strong>Distributiva</strong></li>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li>Permite remover ou aplicar parênteses multiplicando cada termo.</li>
+                                <li>Exemplo: a(b + c) = ab + ac</li>
+                            </ul>
+
+                        </ul>
+                </div>
+            </div>
+            <div class="lesson-navigation">  
+                <button class="nav-button secondary invisivel" onclick="diminuir(this)">
+                    ◀ Aula Anterior
+                </button>
+                
+                
+            <form action="{{ url_for('concluir_aula') }}" method="post" style="display:inline;">
+            <input type="hidden" name="aula_id" value=8>
+            {% if aula_atual not in concluidas %}
+                <button type="submit" class="nav-button lesson-complete">✔ Marcar como concluída</button>
+            {% else %}
+                <button type="submit" class="nav-button lesson-complete terminou" >✔ Marcar como concluída</button>
+            {% endif %}
+            </form>
+                <button  class="nav-button primary" onclick="aumentar(this)">
+                    Próxima Aula ▶
+                </button>
+            </div>
+
+    </main>
+
+    <!-- Aula 2 (conteúdo normal) -->
+    <main id="aula-9" class="course-content {% if aula_atual != 9 %}inativo{% endif %}">
+        <div class="content-header">
+                <h1 class="content-title">Equações do 1º Grau</h1>
+                <p class="content-description">
+                    Aprofundamento nos conceitos básicos de equação. 
+                </p>
+                <div class="lesson-meta">
+                    <div class="meta-badge">
+                        <span>📕</span>
+                        <span>Material didático</span>
+                    </div>
+                    
+                    <div class="meta-badge">
+                        <span>🎯</span>
+                        <span>Intermediário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="lesson-content">
+                    <div class="content-section">
+                        <h2 class="section-title">1. Conceito </h2>
+                            <p class="content-text">
+                                É chamado de equação do 1º grau quando há incógnita(s) com o expoente 1. Ambos lados da equação representam igualdade e resolvê-la significa descobrir o valor que torna a equalização possível. Exemplo da estrutura geral de uma equação abaixo.
+                            </p>
+                            <ul style="margin-left: 4rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li><strong>ax + b = c</strong></li>
+                            </ul>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li><strong>a</strong> = coeficiente da variável;</li>
+                                <li><strong>b</strong> = termo independente (fixo);</li>
+                                <li><strong>c</strong> = resultado que a expressão precisa alcançar.</li>
+                            </ul>
+
+                        <h2 class="section-title">2. Resolução </h2>
+                            <p class="content-text">
+                            Para resolver uma equação de 1º grau existem várias práticas comuns, sendo elas respectivamente:
+                            </p>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                <li><strong>Isolamento da variável</strong></li>
+                                    <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                        <li>Separar termos com variáveis e números.</li>
+                                    </ul>
+                                <li><strong>Inversão de operações</strong></li>
+                                    <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                        <li>Ao passar diferentes termos para o outro lado da igualdade, é obrigatório inverter suas respectivas operações. Exemplo: se um número está somando, do outro lado estará subtraindo, se está multiplicando, do outro lado está dividindo.</li>
+                                    </ul>
+                                <li><strong>Resolução</strong></li>
+                                    <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                        <li>Após realizar as devidas operações, o valor da incógnita condizente com a resolução da igualdade será descoberto.</li>
+                                    </ul>
+                            </ul>
+
+                            <h2 class="section-title">3. Exemplos </h2>
+                            <p class="content-text">
+                                Exemplo 1.
+                            </p>
+                                <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                    <li><strong>2x - 5 = 9</strong></li>
+                                    <li><strong>2x = 9 + 5</strong></li>
+                                    <li><strong>2x = 14</strong></li>
+                                    <li><strong>x = 14 / 2</strong></li>
+                                    <li><strong>x = 7</strong></li>
+                                </ol>
+                                <br>
+                                <p class="content-text">
+                                    Exemplo 2.
+                                </p>
+                                <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                    <li><strong>3x + 12 = 0</strong></li>
+                                    <li><strong>3x = -12 + 0</strong></li>
+                                    <li><strong>3x = -12</strong></li>
+                                    <li><strong>x = -12 / 3</strong></li>
+                                    <li><strong>x = -4</strong></li>
+                                </ol>
+                                <br>
+                                <p class="content-text">
+                                    Exemplo 3.
+                                </p>
+                                <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                    <li><strong>5x = 2x + 9</strong></li>
+                                    <li><strong>5x - 2x = 9</strong></li>
+                                    <li><strong>3x = 9</strong></li>
+                                    <li><strong>x = 9 / 3</strong></li>
+                                    <li><strong>x = 3</strong></li>
+                                </ol>
+                </div>
+            </div>
+            <div class="lesson-navigation">
+                <button class="nav-button secondary" onclick="diminuir(this)">
+                    ◀ Aula Anterior
+                </button>
+                
+            <form action="{{ url_for('concluir_aula') }}" method="post" style="display:inline;">
+            <input type="hidden" name="aula_id" value=9>
+            {% if 2 not in concluidas %}
+                <button type="submit" class="nav-button lesson-complete">✔ Marcar como concluída</button>
+            {% else %}
+                <button type="submit" class="nav-button lesson-complete terminou" >✔ Marcar como concluída</button>
+            {% endif %}
+            </form>
+                
+                <button class="nav-button primary" onclick="aumentar(this)">
+                    Próxima Aula ▶
+                </button>
+            </div>
+
+    </main>
+    <main id="aula-10" class="course-content {% if aula_atual != 10 %}inativo{% endif %}">
+        <div class="content-header">
+                <h1 class="content-title">Funções e Gráficos</h1>
+                <p class="content-description">
+                    Apresentação de elementos essenciais da álgebra.
+                </p>
+                <div class="lesson-meta">
+                    <div class="meta-badge">
+                        <span>📕</span>
+                        <span>Material didático</span>
+                    </div>
+                    
+                    <div class="meta-badge">
+                        <span>🎯</span>
+                        <span>Intermediário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="lesson-content">
+                    <div class="content-section">
+                        <h2 class="section-title">1. Funções </h2>
+                        <p class="content-text">
+                            Funções são relações que conectam um número de entrada (x) a um número de saída (f(x)). Para cada entrada há uma saída, sendo parecido com o processo de uma máquina que recebe um produto inicial e devolve o produto final.
+                            <br>
+                            Função afim (mais comum).
+                        </p>
+                        <ul style="margin-left: 4rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li>f(x) = ax + b</li>
+                        </ul>
+                        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>a</strong> = taxa de variação. Se for positiva, a função é crescente. Se for negativa, a função é decrescente;</li>
+                            <li><strong>b</strong> = valor inicial (lugar onde o eixo Y é interceptado).</li>
+                        </ul>
+
+                        <h2 class="section-title">2. Exemplos </h2>
+                            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>f(x) = 2x + 1</strong></li>
+                                <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                    <li> x = 0 → 1 / x = 3 → 7</li>
+                                    <li>Taxa de variação positiva, logo a função é uma reta crescente.</li>
+                                </ul>
+                            <li><strong>f(x) = -3x + 6</strong></li>
+                                <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                    <li> x = 0 → 6 / x = 2 →0</li>
+                                    <li>Taxa de variação negativa, logo a função é uma reta decrescente.</li>
+                                </ul>
+                            <li><strong>f(x) = 5x</strong></li>
+                                <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                                    <li>Proporcionalidade direta, sem termo independente.</li>
+                                </ul>
+                            </ul>
+                                <h2 class="section-title">3. Aplicação prática </h2>
+                                <p class="content-text">
+                                    As aplicações reais da álgebra são vastas porque praticamente qualquer situação que envolva relação entre quantidades pode ser descrita por expressões, equações e funções. A ideia central é transformar problemas do cotidiano em estruturas simbólicas que permitem prever, comparar, otimizar e justificar decisões. Em economia pessoal, por exemplo, equações de primeiro grau aparecem naturalmente quando se calcula gastos fixos e variáveis: o valor de uma compra com taxa, o preço final após desconto, a diferença entre receitas e despesas. Cada um desses cenários se traduz em uma igualdade que expressa equilíbrio entre duas quantidades – e resolver essa igualdade significa compreender exatamente onde está o custo real, o lucro ou o prejuízo.
+                                </p>
+
+                        
+                </div>
+            </div>
+            <div class="lesson-navigation">
+                <button class="nav-button secondary" onclick="diminuir(this)">
+                    ◀ Aula Anterior
+                </button>
+                
+            <form action="{{ url_for('concluir_aula') }}" method="post" style="display:inline;">
+            <input type="hidden" name="aula_id" value=10>
+            {% if 10 not in concluidas %}
+                <button type="submit" class="nav-button lesson-complete">✔ Marcar como concluída</button>
+            {% else %}
+                <button type="submit" class="nav-button lesson-complete terminou" >✔ Marcar como concluída</button>
+            {% endif %}
+            </form>
+                
+                <button class="nav-button primary" onclick="aumentar(this)">
+                    Próxima Aula ▶
+                </button>
+            </div>
+
+    </main>
+
+    <!-- Aula 3 (exercício - COM data attributes) -->
+    <main id="aula-11" class="course-content {% if aula_atual != 11 %}inativo{% endif %}" data-aula-id="11" data-proxima-aula="12">
+        <div class="cabecalho-conteudo">
+            <h1 class="titulo-conteudo">Exercícios</h1>
+            <p class="descricao-conteudo">Prova acerca dos conteúdos do tópico 'Fundamentos'. Ao clicar em 'Continuar', seu acesso às aulas teóricas será restringido — sendo assim, se certifique que está pronto para a realização da avaliação.</p>
+            
+            <div class="metadados-aula">
+                <div class="emblema-meta avaliacao">
+                    📝 Avaliação
+                </div>
+                
+                <div class="emblema-meta intermediario">
+                    🎯 Intermediário
+                </div>
+            </div>
+        </div>
+        <br><br>
+        <center>
+        {% if 11 in concluidas %}
+    <div class="aviso-concluido">
+        <div style="background: #f0f9ff; padding: 2rem; border-radius: 12px; border: 2px solid #3b82f6; max-width: 500px;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+            <h3 style="color: #1e293b; margin-bottom: 0.5rem;">Avaliação Concluída</h3>
+            <p style="color: #475569; margin-bottom: 1.5rem;">Você já completou esta avaliação com sucesso!</p>
+        </div>
+    </div>
+{% else %}
+    <button class="botao-iniciar" onclick="ativarEx(this)">
+        Continuar
+    </button>
+{% endif %}
+        </center>
+        <div class="corpo-conteudo inativo">
+            <div class="secao-conteudo">
+                <div class="secao-progresso">
+                    <div class="titulo-progresso">Progresso da Avaliação</div>
+                    <div class="barra-progresso">
+                        <div class="preenchimento-progresso" style="width: 25%"></div>
+                    </div>
+                    <div class="texto-progresso">Questão 1 de 4</div>
+                </div>
+
+                <div class="cartao-exercicio">
+                    <div class="cabecalho-exercicio">
+                        <div class="numero-exercicio">1</div>
+                        <div class="tipo-exercicio">Múltipla Escolha</div>
+                    </div>
+                    
+                    <div class="pergunta-exercicio">
+                        <strong>Em uma expressão algébrica, o termo 7x − 4, qual afirmativa descreve corretamente o coeficiente e o termo independente?</strong><br><br></strong>
+                    </div>
+
+                    <ul class="opcoes">
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">A</div>
+                            <span>O coeficiente é 4 e o termo independente é 7</span>
+                        </li>
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">B</div>
+                            <span>O coeficiente é −4 e o termo independente é 7</span>
+                        </li>
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">C</div>
+                            <span>O coeficiente é 7 e o termo independente é −4</span>
+                        </li>
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">D</div>
+                            <span>O coeficiente é x e o termo independente é 3</span>
+                        </li>
+                    </ul>
+
+                    <div class="acoes-exercicio">
+                        <button class="botao botao-principal" onclick="repassarQuest(tipo)">Voltar questão</button>
+                        <button class="botao botao-contorno" onclick="limparSelecao()">Limpar Resposta</button>
+                        <button class="botao botao-principal" id="final" onclick="proximaQuestao(tipo)">Próxima questão</button>
+                    </div>
+                </div>
+
+                <div class="cartao-resumo">
+                    <h3 style="color: #1e293b; margin-bottom: 0.5rem;">Resumo da Avaliação</h3>
+                    <p style="color: #64748b; font-size: 0.9rem;">Acompanhe seu progresso nesta avaliação</p>
+                    
+                    <div class="estatisticas-resumo">
+                        <div class="estatistica">
+                            <span class="numero-estatistica">1</span>
+                            <span class="rotulo-estatistica">Respondidas</span>
+                        </div>
+                        <div class="estatistica">
+                            <span class="numero-estatistica">3</span>
+                            <span class="rotulo-estatistica">Restantes</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Gabarito da Avaliação -->
+    <main class="avaliation-wrapper inativo">
+        <div class="result-header-zone">
+            <h1 class="main-title-display">Resultado da Avaliação</h1>
+            <p class="subtitle-description">Confira seu desempenho na avaliação sobre 'Fundamentos da Trigonometria' e revise as questões com o gabarito detalhado.</p>
+            
+            <div class="lesson-metadata-row">
+                <div class="badge-metadata back">    
+                </div>
+                <div class="badge-metadata feed">
+                </div>
+            </div>
+        </div>
+
+        <div class="main-body-content">
+            <div class="content-section-block">
+                <div class="results-showcase-card">
+                    <div class="grade-display-large"></div>
+                    <div class="outcome-status-text"></div>
+                    <div class="outcome-description-text"></div>
+                </div>
+
+                <div class="stats-grid-container">
+                    <div class="metric-display-card">
+                        <span class="statistic-number-big correct-answer"></span>
+                        <span class="metric-label-text">Acertos</span>
+                    </div>
+                    <div class="metric-display-card">
+                        <span class="statistic-number-big wrong-answer"></span>
+                        <span class="metric-label-text">Erros</span>
+                    </div>
+                    <div class="metric-display-card">
+                        <span class="statistic-number-big porcentagi">75%</span>
+                        <span class="metric-label-text">Aproveitamento</span>
+                    </div>
+                    
+                </div>
+
+                <h2 class="section-heading-title">📝 Gabarito Detalhado</h2>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">1</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Em uma expressão algébrica, o termo 7x − 4, qual afirmativa descreve corretamente o coeficiente e o termo independente?</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row um">
+                            <div class="choice-letter-circle">A</div>
+                            <span>O coeficiente é 4 e o termo independente é 7</span>
+                        </li>
+                        <li class="choice-item-row um ">
+                            <div class="choice-letter-circle">B</div>
+                            <span>O coeficiente é −4 e o termo independente é 7</span>
+                        </li>
+                        <li class="choice-item-row um right-answer ">
+                            <div class="choice-letter-circle">C</div>
+                            <span>O coeficiente é 7 e o termo independente é −4</span>
+                        </li>
+                        <li class="choice-item-row um">
+                            <div class="choice-letter-circle">D</div>
+                            <span>O coeficiente é x e o termo independente é 3</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">2</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Resolva a equação: 5x − 12 = 3x + 8</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row dois right-answer">
+                            <div class="choice-letter-circle">A</div>
+                            <span>x = 10</span>
+                        </li>
+                        <li class="choice-item-row dois">
+                            <div class="choice-letter-circle">B</div>
+                            <span>x = −10</span>
+                        </li>
+                        <li class="choice-item-row dois">
+                            <div class="choice-letter-circle">C</div>
+                            <span>x = 2</span>
+                        </li>
+                        <li class="choice-item-row dois">
+                            <div class="choice-letter-circle">D</div>
+                            <span>x = −2</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">3</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Dada a função f(x) = −2x + 6, qual interpretação está correta?</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row tres">
+                            <div class="choice-letter-circle">A</div>
+                            <span>A função cresce 2 unidades a cada aumento de 1 em x</span>
+                        </li>
+                        <li class="choice-item-row tres right-answer">
+                            <div class="choice-letter-circle">B</div>
+                            <span>A função decresce 2 unidades a cada aumento de 1 em x</span>
+                        </li>
+                        <li class="choice-item-row tres">
+                            <div class="choice-letter-circle">C</div>
+                            <span>A função não possui inclinação, é constante</span>
+                        </li>
+                        <li class="choice-item-row tres">
+                            <div class="choice-letter-circle">D</div>
+                            <span>A função cresce até x=6 e depois decresce</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">4</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Considere a função f(x) = 3x. Qual das opções melhor descreve o gráfico dessa função?</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row quatro">
+                            <div class="choice-letter-circle">A</div>
+                            <span>Uma reta decrescente que cruza o eixo y em 3</span>
+                        </li>
+                        <li class="choice-item-row quatro">
+                            <div class="choice-letter-circle">B</div>
+                            <span>Uma parábola crescente com vértice na origem</span>
+                        </li>
+                        <li class="choice-item-row quatro right-answer">
+                            <div class="choice-letter-circle">C</div>
+                            <span>Uma reta crescente que passa pela origem</span>
+                        </li>
+                        <li class="choice-item-row quatro ">
+                            <div class="choice-letter-circle">D</div>
+                            <span>Uma linha horizontal com valor constante igual a 3</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        
+    
+        <div class="lesson-navigation"></div>
+    </main>
+{% endblock %}

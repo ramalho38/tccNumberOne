@@ -1,0 +1,522 @@
+<script>
+    const tipo = 'tri'
+    console.log(tipo)
+</script>
+{% extends "curso_base.html" %}
+
+{% block curso_content %}
+    <!-- Aula 1 (conteúdo normal) -->
+    <main id="aula-4" class="course-content {% if aula_atual != 4 %}inativo{% endif %}">
+        <div class="content-header">
+                <h1 class="content-title">Introdução à Trigonometria</h1>
+                <p class="content-description">
+                    Aprenda os conceitos fundamentais da Trigonometria e suas devidas implicações.
+                </p>
+                <div class="lesson-meta">
+                    <div class="meta-badge">
+                        <span>📕</span>
+                        <span>Material didático</span>
+                    </div>
+
+                    <div class="meta-badge">
+                        <span>🎯</span>
+                        <span>Iniciante</span>
+                    </div>
+                </div>
+            </div>    
+            <div class="content-body">
+                <div class="lesson-content">
+                    <div class="content-section">
+                        <h2 class="section-title">1. 📌 O que é Trigonometria? </h2>
+                        <p class="content-text">
+                            A Trigonometria estuda as relações entre ângulos e lados de triângulos, além das funções trigonométricas, que são fundamentais para resolver problemas de geometria, física, engenharia e diversas áreas.
+Nos vestibulares e no ENEM, a trigonometria aparece tanto em questões diretas quanto em aplicações práticas, como movimento circular, ondas, altura de prédios, distâncias inacessíveis, entre outros.
+<br>
+                        </p>
+                        <h2 class="section-title">2. Razões Trigonométricas no Triângulo Retângulo </h2>
+                        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>Hipotenusa:</strong> lado oposto ao ângulo reto</li> 
+                            <li><strong>Cateto oposto:</strong> lado oposto ao ângulo considerado; </li> 
+                            <li><strong>Cateto adjacente:</strong> lado que forma o ângulo junto com a hipotenusa.</li> 
+                        </ul>
+                        <p class="content-text">
+                            Para um ângulo agudo α, definimos:
+                        </p>
+                        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>seno (sen α):</strong> cateto oposto / hipotenusa;</li> 
+                            <li><strong>cosseno (cos α):</strong> cateto adjacente / hipotenusa; </li> 
+                            <li><strong>tangente (tan α):</strong> cateto oposto / cateto adjacente.</li> 
+                        </ul>
+                    </div>
+
+                    <div class="content-section">
+                        <h2 class="section-title">3. Relações Fundamentais </h2>
+                        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li>sen² α + cos² α = 1</li> 
+                            <li>tan α = sen α / cos α</li> 
+                            <li>cot α = 1 / tan α</li> 
+                            <li>sec α = 1 / cos α</li> 
+                            <li>cossec α = 1 / sen α </li> 
+                        </ul>
+                    </div>
+                    <h2 class="section-title">4. Ângulo Notáveis </h2>
+                    <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                        <li><strong>30°:</strong> sin 1/2; cos √3/2; tan √3/3;</li> 
+                        <li><strong>45°:</strong> sin √2/2; cos √2/2; tan 1/2;</li> 
+                        <li><strong>60°:</strong> sin √3/2; cos 1/2; tan √3.</li> 
+                    </ul>
+                </div>
+            </div>
+            <div class="lesson-navigation">  
+                <button class="nav-button secondary invisivel" onclick="diminuir(this)">
+                    ◀ Aula Anterior
+                </button>
+                
+                
+            <form action="{{ url_for('concluir_aula') }}" method="post" style="display:inline;">
+            <input type="hidden" name="aula_id" value=4>
+            {% if aula_atual not in concluidas %}
+                <button type="submit" class="nav-button lesson-complete">✔ Marcar como concluída</button>
+            {% else %}
+                <button type="submit" class="nav-button lesson-complete terminou" >✔ Marcar como concluída</button>
+            {% endif %}
+            </form>
+                <button  class="nav-button primary" onclick="aumentar(this)">
+                    Próxima Aula ▶
+                </button>
+            </div>
+
+    </main>
+
+    <!-- Aula 2 (conteúdo normal) -->
+    <main id="aula-5" class="course-content {% if aula_atual != 5 %}inativo{% endif %}">
+        <div class="content-header">
+                <h1 class="content-title">Equação Trigonométrica</h1>
+                <p class="content-description">
+                    Aprofundamento nos conceitos básicos de Trigonometria e sua aplicação prática em equações.
+                </p>
+                <div class="lesson-meta">
+                    <div class="meta-badge">
+                        <span>📕</span>
+                        <span>Material didático</span>
+                    </div>
+                    
+                    <div class="meta-badge">
+                        <span>🎯</span>
+                        <span>Intermediário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="lesson-content">
+                    <div class="content-section">
+                        <h2 class="section-title">1. Resolução </h2>
+                        <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li><strong>Isolar</strong> a função trigonométrica;</li> 
+                            <li><strong>Identificar</strong> o valor que a função deve assumir;</li> 
+                            <li><strong>Achar os ângulos principais</strong> usando a relação inversa (arco seno, arco cosseno ou arco tangente);</li> 
+                            <li><strong>Considerar a periodicidade</strong> da função para encontrar todas as soluções;</li> 
+                            <li><strong>Ajustar</strong> o resultado para o domínio pedido (graus ou radianos).</li> 
+                        </ol>
+                    </div>
+                    <p style="margin-left: 2rem;"class="content-text">
+                        <strong>Exemplo 1:</strong>
+                        <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li>Resolver sen x = 1/2, com x em [0°, 360°];</li> 
+                            <li>sen x = 1/2 → ângulo principal: 30°;</li> 
+                            <li>No 1º quadrante: x = 30°;</li> 
+                            <li>No 2º quadrante: x = 150°;</li> 
+                            <li>Solução: x = 30°, 150°.</li> 
+                        </ol>
+                    </p>
+
+                    <p style="margin-left: 2rem;"class="content-text">
+                        <strong>Exemplo 2:</strong>
+                        <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li>Resolver cos x = √3/2, com x em [0°, 360°];</li> 
+                            <li>Ângulo principal: 30°;</li> 
+                            <li>cos é positivo no 1º e 4º quadrantes: x = 30°, 330°;</li> 
+                        </ol>
+                    </p>
+
+                    <p style="margin-left: 2rem;"class="content-text">
+                        <strong>Exemplo 3:</strong>
+                        <ol style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+                            <li>Resolver tan x = 1, com x em [0°, 360°];</li> 
+                            <li>Ângulo principal: 45°;</li> 
+                            <li>tan é positiva no 1º e 3º quadrantes: x = 45°, 225°;</li> 
+                        </ol>
+                    </p>
+                    
+
+                
+                </div>
+            </div>
+            <div class="lesson-navigation">
+                <button class="nav-button secondary" onclick="diminuir(this)">
+                    ◀ Aula Anterior
+                </button>
+                
+            <form action="{{ url_for('concluir_aula') }}" method="post" style="display:inline;">
+            <input type="hidden" name="aula_id" value=5>
+            {% if 2 not in concluidas %}
+                <button type="submit" class="nav-button lesson-complete">✔ Marcar como concluída</button>
+            {% else %}
+                <button type="submit" class="nav-button lesson-complete terminou" >✔ Marcar como concluída</button>
+            {% endif %}
+            </form>
+                
+                <button class="nav-button primary" onclick="aumentar(this)">
+                    Próxima Aula ▶
+                </button>
+            </div>
+
+    </main>
+    <main id="aula-6" class="course-content {% if aula_atual != 6 %}inativo{% endif %}">
+        <div class="content-header">
+                <h1 class="content-title">Identidades e Fórmulas Essenciais</h1>
+                <p class="content-description">
+                    Apresentação de elementos essenciais em questões trigonométricas.
+                </p>
+                <div class="lesson-meta">
+                    <div class="meta-badge">
+                        <span>📕</span>
+                        <span>Material didático</span>
+                    </div>
+                    
+                    <div class="meta-badge">
+                        <span>🎯</span>
+                        <span>Intermediário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="lesson-content">
+                    <div class="content-section">
+                        <h2 class="section-title">1. Fórmulas </h2>
+
+                        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: #475569;">
+
+                            <li><strong>Soma e diferença de arcos</strong></li> 
+                                <ul style="margin-left: 3rem; margin-bottom: 2rem; color: #475569;">
+                                    <li><strong>sen(a ± b)</strong> = sen x a x cos b ± cos x a x sen x b</li>
+                                    <li><strong>cos(a ± b) </strong> = cos x a x cos x b ∓ sen x a x sen b</li>
+                                    <li><strong>tan(a ± b) </strong> = (tan a ± tan b) / (1 ∓ tan a tan b)</li>
+                                </ul>
+
+                            <li><strong>Arco duplo</strong></li>
+                                <ul style="margin-left: 3rem; margin-bottom: 2rem; color: #475569;">
+                                    <li><strong>sen 2a</strong> = 2 x sen x a x cos x a</li>
+                                    <li><strong>cos 2a</strong> = cos² a - sen² a</li>
+                                    <li><strong>tan 2a</strong> = (2 tan a) / (1 - tan² a)</li>
+                                </ul>
+                            
+                            
+                            <li><strong>Lei dos senos</strong></li> 
+                                <ul style="margin-left: 3rem; margin-bottom: 2rem; color: #475569;">
+                                    <li>a / sen A = b / sen B = c / sen C</li>
+                                </ul>
+
+
+                            <li><strong>Lei dos cossenos</strong></li> 
+                                <ul style="margin-left: 3rem; margin-bottom: 2rem; color: #475569;">
+                                    <li>a² = b² + c² - 2bc x cos x A</li>
+                                </ul>
+                        </ul>
+                </div>
+            </div>
+            <div class="lesson-navigation">
+                <button class="nav-button secondary" onclick="diminuir(this)">
+                    ◀ Aula Anterior
+                </button>
+                
+            <form action="{{ url_for('concluir_aula') }}" method="post" style="display:inline;">
+            <input type="hidden" name="aula_id" value=6>
+            {% if 2 not in concluidas %}
+                <button type="submit" class="nav-button lesson-complete">✔ Marcar como concluída</button>
+            {% else %}
+                <button type="submit" class="nav-button lesson-complete terminou" >✔ Marcar como concluída</button>
+            {% endif %}
+            </form>
+                
+                <button class="nav-button primary" onclick="aumentar(this)">
+                    Próxima Aula ▶
+                </button>
+            </div>
+
+    </main>
+
+    <main id="aula-7" class="course-content {% if aula_atual != 7 %}inativo{% endif %}" data-aula-id="7" data-proxima-aula="8">
+        <div class="cabecalho-conteudo">
+            <h1 class="titulo-conteudo">Exercícios</h1>
+            <p class="descricao-conteudo">Prova acerca dos conteúdos do tópico 'Fundamentos'. Ao clicar em 'Continuar', seu acesso às aulas teóricas será restringido — sendo assim, se certifique que está pronto para a realização da avaliação.</p>
+            
+            <div class="metadados-aula">
+                <div class="emblema-meta avaliacao">
+                    📝 Avaliação
+                </div>
+                
+                <div class="emblema-meta intermediario">
+                    🎯 Intermediário
+                </div>
+            </div>
+        </div>
+        <br><br>
+        <center>
+        {% if 7 in concluidas %}
+    <div class="aviso-concluido">
+        <div style="background: #f0f9ff; padding: 2rem; border-radius: 12px; border: 2px solid #3b82f6; max-width: 500px;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+            <h3 style="color: #1e293b; margin-bottom: 0.5rem;">Avaliação Concluída</h3>
+            <p style="color: #475569; margin-bottom: 1.5rem;">Você já completou esta avaliação com sucesso!</p>
+        </div>
+    </div>
+{% else %}
+    <button class="botao-iniciar" onclick="ativarEx(this)">
+        Continuar
+    </button>
+{% endif %}
+        </center>
+        <div class="corpo-conteudo inativo">
+            <div class="secao-conteudo">
+                <div class="secao-progresso">
+                    <div class="titulo-progresso">Progresso da Avaliação</div>
+                    <div class="barra-progresso">
+                        <div class="preenchimento-progresso" style="width: 25%"></div>
+                    </div>
+                    <div class="texto-progresso">Questão 1 de 4</div>
+                </div>
+
+                <div class="cartao-exercicio">
+                    <div class="cabecalho-exercicio">
+                        <div class="numero-exercicio">1</div>
+                        <div class="tipo-exercicio">Múltipla Escolha</div>
+                    </div>
+                    
+                    <div class="pergunta-exercicio">
+                        <strong>Num triângulo retângulo, o ângulo agudo α possui: hipotenusa = 10cm, cateto oposto = 5cm. Qual é o valor de sin⁡ 𝛼?</strong><br><br>
+                    </div>
+
+                    <ul class="opcoes">
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">A</div>
+                            <span>0,3.</span>
+                        </li>
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">B</div>
+                            <span>0,4.</span>
+                        </li>
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">C</div>
+                            <span>0,5.</span>
+                        </li>
+                        <li class="opcao" onclick="selecionarOpcao(this)">
+                            <div class="letra-opcao">D</div>
+                            <span>0,6.</span>
+                        </li>
+                    </ul>
+
+                    <div class="acoes-exercicio">
+                        <button class="botao botao-principal" onclick="repassarQuest(tipo)">Voltar questão</button>
+                        <button class="botao botao-contorno" onclick="limparSelecao()">Limpar Resposta</button>
+                        <button class="botao botao-principal" id="final" onclick="proximaQuestao(tipo)">Próxima questão</button>
+                    </div>
+                </div>
+
+                <div class="cartao-resumo">
+                    <h3 style="color: #1e293b; margin-bottom: 0.5rem;">Resumo da Avaliação</h3>
+                    <p style="color: #64748b; font-size: 0.9rem;">Acompanhe seu progresso nesta avaliação</p>
+                    
+                    <div class="estatisticas-resumo">
+                        <div class="estatistica">
+                            <span class="numero-estatistica">1</span>
+                            <span class="rotulo-estatistica">Respondidas</span>
+                        </div>
+                        <div class="estatistica">
+                            <span class="numero-estatistica">3</span>
+                            <span class="rotulo-estatistica">Restantes</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Gabarito da Avaliação -->
+    <main class="avaliation-wrapper inativo">
+        <div class="result-header-zone">
+            <h1 class="main-title-display">Resultado da Avaliação</h1>
+            <p class="subtitle-description">Confira seu desempenho na avaliação sobre 'Fundamentos da Trigonometria' e revise as questões com o gabarito detalhado.</p>
+            
+            <div class="lesson-metadata-row">
+                <div class="badge-metadata back">    
+                </div>
+                <div class="badge-metadata feed">
+                </div>
+            </div>
+        </div>
+
+        <div class="main-body-content">
+            <div class="content-section-block">
+                <div class="results-showcase-card">
+                    <div class="grade-display-large"></div>
+                    <div class="outcome-status-text"></div>
+                    <div class="outcome-description-text"></div>
+                </div>
+
+                <div class="stats-grid-container">
+                    <div class="metric-display-card">
+                        <span class="statistic-number-big correct-answer"></span>
+                        <span class="metric-label-text">Acertos</span>
+                    </div>
+                    <div class="metric-display-card">
+                        <span class="statistic-number-big wrong-answer"></span>
+                        <span class="metric-label-text">Erros</span>
+                    </div>
+                    <div class="metric-display-card">
+                        <span class="statistic-number-big porcentagi">75%</span>
+                        <span class="metric-label-text">Aproveitamento</span>
+                    </div>
+                    
+                </div>
+
+                <h2 class="section-heading-title">📝 Gabarito Detalhado</h2>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">1</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Num triângulo retângulo, o ângulo agudo α possui: hipotenusa = 10cm, cateto oposto = 5cm. Qual é o valor de sin⁡ 𝛼?</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row um">
+                            <div class="choice-letter-circle">A</div>
+                            <span>0,3.</span>
+                        </li>
+                        <li class="choice-item-row um ">
+                            <div class="choice-letter-circle">B</div>
+                            <span>0,4.</span>
+                        </li>
+                        <li class="choice-item-row um right-answer ">
+                            <div class="choice-letter-circle">C</div>
+                            <span>0,5.</span>
+                        </li>
+                        <li class="choice-item-row um">
+                            <div class="choice-letter-circle">D</div>
+                            <span>0,6.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">2</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Resolva cos x = √3/2, com x em [0°, 360°].</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row dois right-answer">
+                            <div class="choice-letter-circle">A</div>
+                            <span>30° e 330°.</span>
+                        </li>
+                        <li class="choice-item-row dois">
+                            <div class="choice-letter-circle">B</div>
+                            <span>60° e 300°.</span>
+                        </li>
+                        <li class="choice-item-row dois">
+                            <div class="choice-letter-circle">C</div>
+                            <span>45° e 315°.</span>
+                        </li>
+                        <li class="choice-item-row dois">
+                            <div class="choice-letter-circle">D</div>
+                            <span>120° e 240°.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">3</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>O valor de tan(60°) é:</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row tres">
+                            <div class="choice-letter-circle">A</div>
+                            <span>√3/2.</span>
+                        </li>
+                        <li class="choice-item-row tres right-answer">
+                            <div class="choice-letter-circle">B</div>
+                            <span>√3.</span>
+                        </li>
+                        <li class="choice-item-row tres">
+                            <div class="choice-letter-circle">C</div>
+                            <span>√3/3.</span>
+                        </li>
+                        <li class="choice-item-row tres">
+                            <div class="choice-letter-circle">D</div>
+                            <span>1.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="answer-key-item right-answer">
+                    <div class="question-header-area">
+                        <div class="question-number-circle right-answer">4</div>
+                        <div class="answer-status-indicator right-answer">
+                            Resposta Correta
+                        </div>
+                    </div>
+                    
+                    <div class="question-text-content">
+                        <strong>Em um triângulo, os lados são: b = 8, c = 6, ângulo A = 60°. Calcule a usando a lei dos cossenos.</strong>
+                    </div>
+
+                    <ul class="choices-list-container">
+                        <li class="choice-item-row quatro">
+                            <div class="choice-letter-circle">A</div>
+                            <span>4.</span>
+                        </li>
+                        <li class="choice-item-row quatro">
+                            <div class="choice-letter-circle">B</div>
+                            <span>5.</span>
+                        </li>
+                        <li class="choice-item-row quatro">
+                            <div class="choice-letter-circle">C</div>
+                            <span>7.</span>
+                        </li>
+                        <li class="choice-item-row quatro right-answer">
+                            <div class="choice-letter-circle">D</div>
+                            <span>8.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        
+    
+        <div class="lesson-navigation"></div>
+    </main>
+{% endblock %}
